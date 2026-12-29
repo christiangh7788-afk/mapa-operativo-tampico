@@ -144,7 +144,7 @@ aside{background:#fff;border-color:var(--line);box-shadow:-5px 0 20px #182c3d0d;
 @media(max-width:800px){
  body.mobile-list{display:block;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
  body.mobile-list .top{position:sticky;top:0;z-index:1000;min-height:54px}
- body.mobile-list main{visibility:visible;pointer-events:auto;display:grid;height:clamp(295px,44dvh,355px);min-height:295px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);margin:0}
+ body.mobile-list main{visibility:visible;pointer-events:auto;display:grid;height:295px;height:clamp(295px,44vh,355px);height:clamp(295px,44dvh,355px);min-height:295px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);margin:0}
  body.mobile-list .maptop{grid-row:1;padding:6px 10px}
  body.mobile-list .mapmode{display:none}
  body.mobile-list #mapa{grid-row:2;grid-column:1;position:relative;inset:auto;height:100%;min-height:0}
@@ -199,12 +199,254 @@ body.mobile-list #originlayer .user-caption{font-size:11px}
 .detail-eta{font-size:13px;font-weight:800;color:#24513e;margin:6px 0 1px}
 .pineta{font:700 10px system-ui,sans-serif;fill:#275744;paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}
 @media(max-width:800px){.card .distancia{gap:6px;padding:6px}.card .eta{padding-left:6px}.card .distancia b{font-size:13px}.card .pie{flex-wrap:wrap;gap:6px}}
-</style></head><body>
+
+/* iOS/iPadOS: resilient layout and a complete static list if scripting is blocked. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#staticfallback{display:none}
+body.no-interactive{display:block!important;height:auto!important;min-height:100vh;overflow:auto!important;background:#f4f6fa}
+body.no-interactive main,body.no-interactive aside,body.no-interactive .mobile-switch{display:none!important}
+body.no-interactive #staticfallback{display:block}
+body.no-interactive .top{position:relative;inset:auto}
+.fb-inner{max-width:1040px;margin:0 auto;padding:16px 12px 32px}
+.fb-inner h2{font-size:24px}
+.fb-note,.fb-card-head p,.fb-opening{font-size:13px;color:#586578;margin:5px 0}
+.fb-alert{background:#eaf2fc;border:1px solid #c4d7eb;border-radius:12px;padding:13px;margin:14px 0}
+.fb-alert p{margin:4px 0 10px;font-size:14px}
+.fb-alert a,.fb-route{display:inline-block;background:#195298;color:white;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:700;font-size:14px}
+.fb-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;margin:12px 0}
+.fb-metric{background:#f2f5fa;border-radius:8px;padding:8px;min-width:0}
+.fb-metric b{display:block;font-size:16px;font-weight:800;overflow-wrap:break-word}
+.fb-metric small{display:block;font-size:11px;color:#536375;line-height:1.25}
+.fb-bad b{color:#b91c1c}
+.fb-counts .fb-metric{border:1px solid #e0e4eb}
+.fb-counts .fb-metric b{font-size:22px}
+.fb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px;margin:12px 0}
+.fb-card{padding:12px;background:#fff;border:1px solid #d7deea;border-radius:14px;min-width:0}
+.fb-card-head{display:flex;align-items:flex-start;gap:10px}
+.fb-class{color:white;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;flex:0 0 44px;font-weight:800;font-size:18px}
+.fb-card h3{font-size:17px;line-height:1.25;margin:0}
+.fb-card h4{margin:12px 0 4px}
+.fb-tag{font-size:12px;color:#755512;background:#fff4d3;padding:3px 7px;border-radius:6px;font-weight:700;display:inline-block}
+.fb-card details{border-top:1px solid #e1e6ef;padding-top:9px;margin:9px 0}
+.fb-card summary{font-weight:700;color:#174f9e;cursor:pointer;font-size:14px}
+.fb-ind{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fb-table{width:100%;border-collapse:collapse;font-size:13px}.fb-table th,.fb-table td{padding:6px;border-bottom:1px solid #e1e6ef}.fb-table th{text-align:left;font-weight:500}.fb-table td{text-align:right;font-weight:700}
+.fb-route{margin-top:4px}
+@media(max-width:700px){.fb-cards{grid-template-columns:minmax(0,1fr)}#coord,#pega{font-size:16px}#lista,#det{-webkit-overflow-scrolling:touch}}
+@media(max-width:355px){.fb-metric{padding:6px}.fb-metric b{font-size:14px}}
+</style></head><body class="no-interactive">
 <header class="top">
   <div class="brand"><span class="brandmark">neto</span><div><h1>Mapa operativo</h1><div class="sub">Tampico Norte y Sur</div></div></div>
   <div class="topmeta"><span><b>Ventas:</b> al 28 dic 2026</span><span><b>Indicadores base:</b> nov 2026</span></div>
   <div class="mobile-switch" role="group" aria-label="Vista móvil"><button id="movmap" aria-pressed="true">Mapa</button><button id="movlist" aria-pressed="false">Tiendas</button></div>
 </header>
+<section id="staticfallback" aria-label="Consulta de tiendas">
+<div class="fb-inner"><h2>20 tiendas</h2><p class="fb-note">Tampico Norte y Sur · Ventas al 28 dic 2026 · Indicadores nov 2026</p>
+<div class="fb-alert"><strong>Modo consulta</strong><p>Los datos están disponibles incluso si la vista previa bloquea JavaScript. Para usar el mapa interactivo, tu ubicación, las distancias y el tiempo estimado, abre la versión web en Safari o Chrome y permite el acceso al GPS.</p><a href="https://mapa-operativo-neto-tampico.selectstone132.chatgpt.site">Abrir mapa interactivo</a></div>
+<div class="fb-metrics fb-counts"><div class="fb-metric "><b>20</b><small>Todas las tiendas</small></div><div class="fb-metric "><b>16</b><small>Clase C/D</small></div><div class="fb-metric fb-bad"><b>16</b><small>Merma peor que -0.65%</small></div></div>
+<p class="fb-note">Clasificación: B 4 · C 10 · D 6</p>
+<div class="fb-cards"><article class="fb-card" data-eco="1246">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Madero Santa Elena</h3><p>Tampico Sur · ECO 1246 · Ciudad Madero</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$1,404,611</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>57.8%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-1.66%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 ago 2022</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-1.66%</b><small>Merma</small></div><div class="fb-metric "><b>100%</b><small>neto360</small></div><div class="fb-metric "><b>57.8%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>58</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$2,112,186</td></tr><tr><th scope="row">Septiembre</th><td>$1,610,750</td></tr><tr><th scope="row">Octubre</th><td>$1,402,576</td></tr><tr><th scope="row">Noviembre</th><td>$1,200,508</td></tr><tr><th scope="row">Diciembre al 28</th><td>$2,929,805</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>José María Morelos 320, Revolución Verde, CP 89518 · Ciudad Madero</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.32252,-97.85366">Cómo llegar</a></article>
+<article class="fb-card" data-eco="751">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Mangos Altamira</h3><p>Tampico Sur · ECO 751 · Altamira</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$1,195,624</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>89.5%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-0.95%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 jul 2025</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-0.95%</b><small>Merma</small></div><div class="fb-metric "><b>17.9%</b><small>neto360</small></div><div class="fb-metric "><b>89.5%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>24</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,241,699</td></tr><tr><th scope="row">Septiembre</th><td>$1,218,221</td></tr><tr><th scope="row">Octubre</th><td>$1,240,100</td></tr><tr><th scope="row">Noviembre</th><td>$1,128,550</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,126,286</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Leona Vicario 2115, Guadalupe Victoria, CP 89602 · Altamira</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.4091,-97.92018">Cómo llegar</a></article>
+<article class="fb-card" data-eco="986">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Estación Manuel</h3><p>Tampico Sur · ECO 986 · González</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$1,190,363</b><small>Promedio mensual</small></div><div class="fb-metric "><b>92.6%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-1.01%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>2 nov 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-1.01%</b><small>Merma</small></div><div class="fb-metric "><b>91.2%</b><small>neto360</small></div><div class="fb-metric "><b>92.6%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>60</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,233,521</td></tr><tr><th scope="row">Septiembre</th><td>$1,199,546</td></tr><tr><th scope="row">Octubre</th><td>$1,227,213</td></tr><tr><th scope="row">Noviembre</th><td>$1,144,329</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,181,165</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Carretera Tampico-Mante s/n, Estación Manuel Centro, CP 89730 · González</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.73165,-98.31496">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1056">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Ozuluama</h3><p>Tampico Norte · ECO 1056 · Ozuluama</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$1,179,026</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>80.7%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-6.31%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 oct 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-6.31%</b><small>Merma</small></div><div class="fb-metric "><b>81.2%</b><small>neto360</small></div><div class="fb-metric "><b>80.7%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>30</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,265,399</td></tr><tr><th scope="row">Septiembre</th><td>$1,282,469</td></tr><tr><th scope="row">Octubre</th><td>$1,073,490</td></tr><tr><th scope="row">Noviembre</th><td>$1,181,118</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,126,089</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Morelos 119, Centro, CP 92080 · Ozuluama</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.66095,-97.85048">Cómo llegar</a></article>
+<article class="fb-card" data-eco="829">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Mante Suzuki</h3><p>Tampico Sur · ECO 829 · El Mante</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$1,017,970</b><small>Promedio mensual</small></div><div class="fb-metric "><b>135.8%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-1.27%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>30 jun 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>20%</b><small>Rotación</small></div><div class="fb-metric "><b>-1.27%</b><small>Merma</small></div><div class="fb-metric "><b>98.1%</b><small>neto360</small></div><div class="fb-metric "><b>135.8%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$690</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>52</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,056,110</td></tr><tr><th scope="row">Septiembre</th><td>$1,051,798</td></tr><tr><th scope="row">Octubre</th><td>$987,560</td></tr><tr><th scope="row">Noviembre</th><td>$1,014,551</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,038,721</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Galeana s/n, Ciudad Mante Centro, CP 89800 · El Mante</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.74285,-98.97499">Cómo llegar</a></article>
+<article class="fb-card" data-eco="959">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Tampico Palafox</h3><p>Tampico Norte · ECO 959 · Tampico</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$999,525</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>45.5%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-2.94%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>12 dic 2025</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>25%</b><small>Rotación</small></div><div class="fb-metric "><b>-2.94%</b><small>Merma</small></div><div class="fb-metric "><b>100%</b><small>neto360</small></div><div class="fb-metric "><b>45.5%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$9</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>52</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,076,221</td></tr><tr><th scope="row">Septiembre</th><td>$1,131,938</td></tr><tr><th scope="row">Octubre</th><td>$1,069,180</td></tr><tr><th scope="row">Noviembre</th><td>$797,456</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,041,945</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Manuel Palafox 820, Enrique Cárdenas González, CP 89309 · Tampico</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.3095,-97.84984">Cómo llegar</a></article>
+<article class="fb-card" data-eco="875">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Tampico Mercado</h3><p>Tampico Norte · ECO 875 · Tampico</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$991,706</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>81.5%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-7.82%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>6 ago 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>50%</b><small>Rotación</small></div><div class="fb-metric "><b>-7.82%</b><small>Merma</small></div><div class="fb-metric "><b>84.2%</b><small>neto360</small></div><div class="fb-metric "><b>81.5%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$122</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>50</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$970,617</td></tr><tr><th scope="row">Septiembre</th><td>$896,448</td></tr><tr><th scope="row">Octubre</th><td>$1,243,390</td></tr><tr><th scope="row">Noviembre</th><td>$835,279</td></tr><tr><th scope="row">Diciembre al 28</th><td>$792,845</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Pedro J. Méndez 118, Tampico Centro, CP 89000 · Tampico</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.21333,-97.8588">Cómo llegar</a></article>
+<article class="fb-card" data-eco="876">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Pánuco Mercado</h3><p>Tampico Norte · ECO 876 · Pánuco</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$984,231</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>79.1%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-0.85%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>4 sep 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-0.85%</b><small>Merma</small></div><div class="fb-metric "><b>96.8%</b><small>neto360</small></div><div class="fb-metric "><b>79.1%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>60</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$752,800</td></tr><tr><th scope="row">Septiembre</th><td>$979,839</td></tr><tr><th scope="row">Octubre</th><td>$996,933</td></tr><tr><th scope="row">Noviembre</th><td>$975,922</td></tr><tr><th scope="row">Diciembre al 28</th><td>$999,948</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Lerdo de Tejada 204-A, Pánuco Centro, CP 93990 · Pánuco</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.05978,-98.18017">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1249">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Nuevo Tampico</h3><p>Tampico Sur · ECO 1249 · Tampico</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$946,424</b><small>Promedio mensual</small></div><div class="fb-metric "><b>125.4%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-4.15%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 jul 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>33.33%</b><small>Rotación</small></div><div class="fb-metric "><b>-4.15%</b><small>Merma</small></div><div class="fb-metric "><b>72.6%</b><small>neto360</small></div><div class="fb-metric "><b>125.4%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>99.8%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$1</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>12</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$936,513</td></tr><tr><th scope="row">Septiembre</th><td>$916,746</td></tr><tr><th scope="row">Octubre</th><td>$987,720</td></tr><tr><th scope="row">Noviembre</th><td>$934,805</td></tr><tr><th scope="row">Diciembre al 28</th><td>$769,634</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>18 de Marzo 1108, Infonavit · Tampico</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.33537,-97.86616">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1187">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Pueblo Viejo</h3><p>Tampico Norte · ECO 1187 · Pueblo Viejo</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$942,589</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>75.3%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-2.21%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>2 abr 2022</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-2.21%</b><small>Merma</small></div><div class="fb-metric "><b>99.1%</b><small>neto360</small></div><div class="fb-metric "><b>75.3%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>58</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,013,678</td></tr><tr><th scope="row">Septiembre</th><td>$933,224</td></tr><tr><th scope="row">Octubre</th><td>$1,014,514</td></tr><tr><th scope="row">Noviembre</th><td>$880,028</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,071,152</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Abasolo 211, Ciudad Cuauhtémoc, CP 92030 · Pueblo Viejo</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.18415,-97.83634">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1094">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Altamira Laguna</h3><p>Tampico Sur · ECO 1094 · Altamira</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$912,616</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>65.5%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-2.07%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 ene 2022</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-2.07%</b><small>Merma</small></div><div class="fb-metric "><b>92%</b><small>neto360</small></div><div class="fb-metric "><b>65.5%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$54</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>10</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,280,233</td></tr><tr><th scope="row">Septiembre</th><td>$1,037,002</td></tr><tr><th scope="row">Octubre</th><td>$750,764</td></tr><tr><th scope="row">Noviembre</th><td>$950,082</td></tr><tr><th scope="row">Diciembre al 28</th><td>$957,163</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Av. Pedrera 100, José de Escandón, CP 89603 · Altamira</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.36237,-97.8877">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1092">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Aldama Libertad</h3><p>Tampico Sur · ECO 1092 · Aldama</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$871,569</b><small>Promedio mensual</small></div><div class="fb-metric "><b>96.9%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-2.18%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>29 dic 2021</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-2.18%</b><small>Merma</small></div><div class="fb-metric "><b>88.4%</b><small>neto360</small></div><div class="fb-metric "><b>96.9%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>56</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,227,044</td></tr><tr><th scope="row">Septiembre</th><td>$911,724</td></tr><tr><th scope="row">Octubre</th><td>$717,470</td></tr><tr><th scope="row">Noviembre</th><td>$985,512</td></tr><tr><th scope="row">Diciembre al 28</th><td>$1,061,457</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Libertad s/n, Centro, CP 89670 · Aldama</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.92129,-98.07423">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1129">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Tampico Mercado Norte</h3><p>Tampico Norte · ECO 1129 · Tampico</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$853,678</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>58.4%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-3.12%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>30 sep 2022</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-3.12%</b><small>Merma</small></div><div class="fb-metric "><b>96.7%</b><small>neto360</small></div><div class="fb-metric "><b>58.4%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>46</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,377,804</td></tr><tr><th scope="row">Septiembre</th><td>$879,503</td></tr><tr><th scope="row">Octubre</th><td>$889,493</td></tr><tr><th scope="row">Noviembre</th><td>$792,038</td></tr><tr><th scope="row">Diciembre al 28</th><td>$952,141</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Río Pánuco 106, Unidad del Valle, CP 89314 · Tampico</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.30729,-97.86343">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1404">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Tampico calle Héroes Centro</h3><p>Tampico Norte · ECO 1404 · Tampico</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$744,524</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>42.6%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-4.10%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>21 oct 2024</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>25%</b><small>Rotación</small></div><div class="fb-metric "><b>-4.10%</b><small>Merma</small></div><div class="fb-metric "><b>83.5%</b><small>neto360</small></div><div class="fb-metric "><b>42.6%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>81.5%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>36</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$1,109,247</td></tr><tr><th scope="row">Septiembre</th><td>$897,406</td></tr><tr><th scope="row">Octubre</th><td>$732,615</td></tr><tr><th scope="row">Noviembre</th><td>$603,550</td></tr><tr><th scope="row">Diciembre al 28</th><td>$581,668</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Héroes de Nacozari 105, Tampico Centro · Tampico</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.21313,-97.86008">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1715">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--D,#1f6fd4)">D</span><div><h3>Cocotero</h3><p>Tampico Sur · ECO 1715 · Altamira</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$727,597</b><small>Promedio mensual</small></div><div class="fb-metric fb-bad"><b>86.8%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-1.32%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 jul 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-1.32%</b><small>Merma</small></div><div class="fb-metric "><b>95.7%</b><small>neto360</small></div><div class="fb-metric "><b>86.8%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>98.8%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>36</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$882,591</td></tr><tr><th scope="row">Septiembre</th><td>$760,199</td></tr><tr><th scope="row">Octubre</th><td>$750,034</td></tr><tr><th scope="row">Noviembre</th><td>$672,558</td></tr><tr><th scope="row">Diciembre al 28</th><td>$646,478</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Calle C5 283, Martín A. Martínez · Altamira</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.39261,-97.90983">Cómo llegar</a></article>
+<article class="fb-card" data-eco="369">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--C,#1f6fd4)">C</span><div><h3>Pánuco Abasto</h3><p>Tampico Norte · ECO 369 · Pánuco</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$714,083</b><small>Promedio mensual</small></div><div class="fb-metric "><b>93.2%</b><small>Venta vs. meta</small></div><div class="fb-metric fb-bad"><b>-1.73%</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>29 jun 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>0%</b><small>Rotación</small></div><div class="fb-metric "><b>-1.73%</b><small>Merma</small></div><div class="fb-metric "><b>94.1%</b><small>neto360</small></div><div class="fb-metric "><b>93.2%</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>−$2,297</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>24</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Agosto</th><td>$538,791</td></tr><tr><th scope="row">Septiembre</th><td>$719,272</td></tr><tr><th scope="row">Octubre</th><td>$757,493</td></tr><tr><th scope="row">Noviembre</th><td>$665,484</td></tr><tr><th scope="row">Diciembre al 28</th><td>$615,571</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Av. Venustiano Carranza s/n, Pánuco, CP 93990 · Pánuco</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.04497,-98.18264">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1767">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--B,#1f6fd4)">B</span><div><h3>Ébano 18 de Marzo</h3><p>Tampico Norte · ECO 1767 · Ébano, SLP</p></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$616,279</b><small>Promedio mensual (solo nov)</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>31 oct 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<p class="fb-note">Clasificación B asignada por falta de clasificación registrada.</p><h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>—</b><small>Rotación</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div><div class="fb-metric "><b>—</b><small>neto360</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>—</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>—</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>—</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Octubre</th><td>$119,994</td></tr><tr><th scope="row">Noviembre</th><td>$616,279</td></tr><tr><th scope="row">Diciembre al 28</th><td>$490,521</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Benito Juárez 23-A, 18 de Marzo, CP 79160 · Ébano, SLP</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.21196,-98.37621">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1890">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--B,#1f6fd4)">B</span><div><h3>Madero Av. Jalisco</h3><p>Tampico Norte · ECO 1890 · Ciudad Madero</p><span class="fb-tag">Tienda nueva</span></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$180,484</b><small>Dic al 28, sin mes completo</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>19 dic 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<p class="fb-note">Clasificación B asignada por falta de clasificación registrada.</p><h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>—</b><small>Rotación</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div><div class="fb-metric "><b>—</b><small>neto360</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>—</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>—</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>—</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Diciembre al 28</th><td>$180,484</td></tr></tbody></table>
+<p class="fb-note">Vende desde el 18 dic 2026.</p>
+<h4>Datos de la tienda</h4><p>Av. Jalisco 208, Unidad Nacional, CP 89410 · Ciudad Madero</p><p>Supervisor: Pedro Tomas Hernandez Olmos</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.27598,-97.85112">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1269">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--B,#1f6fd4)">B</span><div><h3>Xicoténcatl Parque</h3><p>Tampico Sur · ECO 1269 · Xicoténcatl</p><span class="fb-tag">Tienda nueva</span></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$476,532</b><small>Dic al 28, sin mes completo</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>30 nov 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>—</b><small>Rotación</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div><div class="fb-metric "><b>5.3%</b><small>neto360</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>0</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Noviembre</th><td>$146,574</td></tr><tr><th scope="row">Diciembre al 28</th><td>$476,532</td></tr></tbody></table>
+<p class="fb-note">El último día con venta registrada es el 18 dic 2026.</p>
+<h4>Datos de la tienda</h4><p>Zaragoza 7722, Centro, CP 89755 · Xicoténcatl</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.99434,-98.94525">Cómo llegar</a></article>
+<article class="fb-card" data-eco="1857">
+<div class="fb-card-head"><span class="fb-class" style="background:var(--B,#1f6fd4)">B</span><div><h3>Llera Parque</h3><p>Tampico Sur · ECO 1857 · Llera</p><span class="fb-tag">Tienda nueva</span></div></div>
+<div class="fb-metrics"><div class="fb-metric "><b>$541,848</b><small>Dic al 28, sin mes completo</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div></div>
+<p class="fb-opening">Apertura <strong>30 nov 2026</strong></p>
+<details><summary>Ver indicadores y datos</summary>
+<h4>Indicadores · Noviembre 2026</h4><div class="fb-metrics fb-ind"><div class="fb-metric "><b>—</b><small>Rotación</small></div><div class="fb-metric "><b>—</b><small>Merma</small></div><div class="fb-metric "><b>5%</b><small>neto360</small></div><div class="fb-metric "><b>—</b><small>Venta vs. meta</small></div><div class="fb-metric "><b>0</b><small>Vacantes &gt;30 días</small></div><div class="fb-metric "><b>100%</b><small>Cursos e-learning</small></div><div class="fb-metric "><b>$0</b><small>Faltante efectivo</small></div><div class="fb-metric "><b>0</b><small>Conteos</small></div></div>
+<h4>Venta por mes, 2026</h4><table class="fb-table"><tbody><tr><th scope="row">Noviembre</th><td>$96,293</td></tr><tr><th scope="row">Diciembre al 28</th><td>$541,848</td></tr></tbody></table>
+
+<h4>Datos de la tienda</h4><p>Miguel Hidalgo y Costilla 52, Centro, CP 87200 · Llera</p><p>Supervisor: Ignacio Arcos Pérez</p>
+</details><a class="fb-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.31837,-99.02275">Cómo llegar</a></article></div>
+<p class="fb-note">Venta promedio de sep, oct y nov 2026 (mercancía con impuestos, normal más especial). Indicadores: Master Bonos Noviembre 2026.</p>
+</div></section>
 <main>
   <div id="mapa" aria-label="Mapa geográfico de tiendas">
 <svg id="mapSvg" viewBox="0 0 1000 740" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mapa interactivo de tiendas neto en Tampico">
@@ -510,7 +752,7 @@ $('labels').onclick=()=>{etiquetas=!etiquetas;$('labels').setAttribute('aria-pre
 $('mapmetric').onchange=e=>{metrica=e.target.value;leyenda();pinta()};
 $('movmap').onclick=()=>mobile('map');$('movlist').onclick=()=>mobile('list');
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(marcando)marca(false);else if(sel)cierra()}});
-opciones();lista();leyenda();todas();pinta();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(layoutMap).observe($('mapa'))}addEventListener('resize',layoutMap);window.visualViewport?.addEventListener('resize',layoutMap);addEventListener('pageshow',layoutMap);
+document.body.classList.remove('no-interactive');try{opciones();lista();leyenda();todas();pinta()}catch(error){document.body.classList.add('no-interactive');throw error}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(layoutMap).observe($('mapa'))}addEventListener('resize',layoutMap);window.visualViewport?.addEventListener('resize',layoutMap);addEventListener('pageshow',layoutMap);
 /* Request current location at load; do not silently substitute any assumed position. */
 if(hayGps)setTimeout(()=>{if(!manualOrigin)gps()},150);else{aviG='Este navegador no ofrece geolocalización. Puedes marcar un punto o ingresar coordenadas.';actualizaEstado()}
 addEventListener('pagehide',()=>{gpsSeq++;stopWatch();ubicando=false;gpsFresh=false});
